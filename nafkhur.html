@@ -65,7 +65,7 @@ body{line-height:1.55}.mast-inner{height:63px}.mark{padding-bottom:0}.brand b{li
 .landing-credits{border:1px solid #c4ae7c;background:linear-gradient(155deg,#fffcf3,#f7f0df);border-radius:17px;padding:9px 14px 12px;display:grid;gap:8px;box-shadow:0 4px 17px #79643910}
 .credits-group h3{margin:0 0 5px;font-size:1rem;color:#75582b;text-align:center;font-weight:800;line-height:1.4}
 .names-grid{display:grid;gap:8px}
-.teachers-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.teachers-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .roles-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .name-card{display:flex;align-items:center;justify-content:center;flex-direction:column;background:#fffdf8;min-height:40px;padding:6px 10px;text-align:center;border:1px solid #c8b383;border-radius:9px;box-shadow:0 2px 4px #4c3b1710}
 .name-card b{color:var(--navy);font-size:1.1rem;line-height:1.4;overflow-wrap:anywhere}
@@ -250,7 +250,7 @@ html,body{max-width:100%;min-width:0;overflow-x:hidden}
 .revised-hero .touch-prompt{width:100%;max-width:218px;font-size:14px!important;white-space:normal!important;line-height:1.5;padding:7px}
 .landing-credits .name-card{min-width:0;padding:7px 5px}
 .landing-credits .name-card b,.landing-credits .role-card b{font-size:16px!important;overflow-wrap:normal!important;white-space:normal!important;line-height:1.5;text-align:center}
-.landing-credits .teachers-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.teachers-grid .name-card:last-child{grid-column:auto;width:100%;justify-self:stretch}
+.landing-credits .teachers-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.teachers-grid .name-card:last-child{grid-column:auto;width:100%;justify-self:stretch}@media(max-width:740px){.landing-credits .teachers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #screen[data-view="hub"]{justify-content:center;padding:9px 11px}
 .hub{width:100%;margin:auto;min-width:0}.hubhead{margin:0 0 8px!important}.hubhead h1{font-size:clamp(26px,4vw,42px)!important}.hubhead p{font-size:14px!important;margin:2px 0!important}
 .world-grid.enhanced{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
@@ -298,7 +298,7 @@ const ar=x=>String(x).replace(/[0-9]/g,n=>"٠١٢٣٤٥٦٧٨٩"[n]);
 const asset=n=>EMBEDDED[n]||"assets/"+n;
 const THEME="آفاق مبتكرة للغة العربية: سياسات وممارسات ترسم مستقبلًا لغويًا أكثر شمولًا";
 const SCHOOL="المتوسطة الرابعة ومتوسطة الفكرية ومتوسطة وابتدائية خلفة وعلان بصامطة";
-const TEACHERS="إيناس مدخلي · فاطمة صميلي · تايهة عواجي";
+const TEACHERS="إيناس مدخلي · فاطمة صميلي · تايهة عواجي · هياء حمدي";
 const ROLES=[["رائدة النشاط","جبرة عريشي"],["مساعدة رائدة النشاط","حليمة آل مرشد"],["مديرة المدرسة","عائشة حمدي"],["المشرفة","مريم مباركي"]];
 const PLEDGE="أعاهد الله أن أعتز بلغتي العربية، لغة القرآن الكريم، وأن أحافظ عليها قراءةً وكتابةً وتحدثًا، وأدافع عنها بالعلم والحجة والكلمة الطيبة، وأن أسهم في نشرها وإثراء محتواها، مع احترام لغات الشعوب وثقافاتها.";
 const K="nafkhar-interactive-4";
@@ -634,7 +634,7 @@ async function makeBadgePage(){
  textLine(p,"١٨ ديسمبر ٢٠٢٦م · ١٤٤٨هـ",cx,688,25,700,emerald,"center");
  line(p,65,710,p.w-65,710,"#c3a35a",3);
  textLine(p,"مشاركة معلمات اللغة العربية",cx,746,29,700,gold,"center");
- const teachers=TEACHERS.split(" · "),margin=70,gap=12,tw=(p.w-2*margin-2*gap)/3;
+ const teachers=TEACHERS.split(" · "),margin=70,gap=12,tw=(p.w-2*margin-(teachers.length-1)*gap)/teachers.length;
  teachers.forEach((name,i)=>tile(p.w-margin-tw-i*(tw+gap),760,tw,60,"",name));
  textLine(p,"بإشراف",cx,856,24,700,gold,"center");
  const rw=(p.w-2*margin-3*gap)/4;
